@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Gabarito', sans-serif;
+    background-color: #FFFFFF;
+    color: #333333;
+    /* YEH LINE HORIZONTAL SCROLL KO FIX KAR DEGI */
+    overflow-x: hidden;
+}
+
+.page-container {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: #FFFFFF;
+    padding: 0.9375rem 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 2.9rem;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2.1875rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #B22222;
+}
+
+.support-us-btn {
+    background-color: #B22222;
+    color: #FFFFFF !important;
+    padding: 0.6em 1.20em;
+    border-radius: 0.5rem;
+    border: 2px solid #B22222;
+    transition: all 0.3s ease;
+}
+
+.support-us-btn:hover {
+    background-color: #ffffff;
+    color: #B22222 !important;
+    border-color: #B22222;
+}
+
+.hero-section {
+    position: relative;
+    text-align: center;
+    background-color: #B22222;
+    background-image: url('assets/—Pngtree—gray raindrops background a natural_15485922.png');
+    background-blend-mode: multiply;
+    background-size: cover;
+    background-position: center;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 23rem;
+    padding-bottom: 5rem;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -24rem;
+    width: 150%;
+    height: 30rem;
+    background: #FFFFFF;
+    border-bottom-left-radius: 100% 200%;
+    border-bottom-right-radius: 100% 200%;
+    z-index: 1; /* Keep curve behind buttons/content */
+}
+
+.hero-content {
+    position: absolute;
+    top: 12rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 90%;
+    max-width: 46.875rem;
+    color: #333333;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to bottom, #B22222 50%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #555;
+}
+
+.hero-buttons {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 9rem; /* moved ~50% further down on desktop */
+}
+
+.btn {
+    padding: 0.8em 2em;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: 2px solid #FFFFFF;
+}
+
+.btn-request {
+    background-color: rgb(255, 255, 255);
+    color: #B22222;
+    border-color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-request:hover {
+    background-color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.btn-donate {
+    background-color: transparent;
+    color: #FFFFFF;
+}
+
+.btn-donate:hover {
+    background-color: #FFFFFF;
+    color: #B22222;
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments: preserve desktop design, scale on small screens */
+@media (max-width: 1024px) {
+    .logo img { height: 2.4rem; }
+    .hero-content { top: 9rem; }
+    .hero-content h1 { font-size: 3.2rem; }
+    .hero-section { padding-top: 14rem; }
+}
+
+@media (max-width: 768px) {
+    .header { padding: 0.75rem 6%; }
+    .main-nav ul { gap: 1rem; flex-wrap: wrap; }
+    .logo img { height: 2.1rem; }
+
+    .hero-content { top: 7rem; width: 92%; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-content p { font-size: 1rem; }
+    .hero-buttons { gap: 0.9rem; margin-top: 6rem; }
+    .btn { padding: 0.7em 1.4em; font-size: 0.95rem; }
+
+    .hero-section { padding-top: 10rem; padding-bottom: 3rem; }
+    .hero-section::before { left: -10rem; height: 20rem; }
+}
+
+@media (max-width: 480px) {
+    .hero-content { top: 6rem; }
+    .hero-content h1 { font-size: 1.7rem; }
+    .hero-buttons { margin-top: 4.5rem; }
+}
